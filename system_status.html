@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Portfolio of a Website Designer and Digital Marketing Executive" />
+    <meta name="keywords" content="Website Designer, Digital Marketing, Portfolio, SEO, Responsive" />
+    <meta name="author" content="digitalGivu" />
+    <title>DigitalGivu | Website & Graphic Designer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet"href="styles.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="cursor-glow"></div>
+  <!--Navbar content-->
+  
+<button class="mute-toggle" id="muteBtn" title="Toggle Sound">
+  <i class="fas fa-volume-up"></i>
+</button>
+ 
+  <!-- Glowing About Card Section -->
+  <div class="glow-wrapper">
+    <div class="glow-card text-center">
+      <div class="breadcrumb-container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item hover-audio"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">System Status</li>
+      </ol>
+    </nav>
+  </div>
+      <h1>System Status - DigitalGIVU</h1>
+    <p>We’re currently undergoing scheduled maintenance and service optimization to enhance your experience. Below is the live update status:</p>
+
+    <ul>
+      <li>✅ Website and Portfolio - Online</li>
+      <li>✅ Contact Forms - Functional with EmailJS</li>
+      <li>🔄 Blog Updates - In Progress</li>
+      <li>🛠️ Order Now Integration - Under Development</li>
+      <li>📦 Pricing API Sync - Stable</li>
+    </ul>
+
+    <p>We appreciate your patience while we work to bring improvements to our platform. For urgent queries, please reach out at <a href="mailto:givudigitalservices@gmail.com" class="text-warning">givudigitalservices@gmail.com</a>.</p>
+    </div>
+  </div>
+
+<!-- Chat Popup Box -->
+<div id="whatsappPopup" class="position-fixed bottom-0 end-0 m-3 shadow-lg rounded bg-white border p-3" style="z-index: 1050; width: 280px; display: block;">
+  <div class="popup"><h6 class="mb-2">Chat with us on WhatsApp</h6></div>
+  <p class="mb-3 mt-3 text-center small text-muted">👋 We are here to help you. Tap the button to chat.</p>
+  <a href="https://wa.me/919821630608?text=Hi%20DigitalGivu%2C%20I%20need%20some%20help%20regarding%20your%20services." target="_blank" class="btn w-100 sound-button tabClickSound">Start Chat</a>
+</div>
+
+<a href="https://wa.me/919821630608" target="_blank" class="btn position-fixed end-0 m-3 d-none sound-button tabClickSound" id="whatsappIcon">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<audio id="hoverSound" src="./assets/minimal-pop-uiclick.mp3"></audio>
+<audio id="tabClickSound" src="./assets/mouse-click.mp3"></audio>
+<audio id="clickSound" src="./assets/mouse-click.mp3"></audio>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+ 
+<script>
+  const hoverSound = document.getElementById("hoverSound");
+  const tabClickSound = document.getElementById("tabClickSound");
+  const clickSound = document.getElementById("clickSound");
+  const muteBtn = document.getElementById("muteBtn");
+  let isMuted = false;
+
+  const triggerBars = () => {
+    document.querySelectorAll('.progress-bar').forEach(bar => {
+      const value = bar.getAttribute('data-width');
+      bar.style.width = value;
+    });
+  };
+
+  const animateCards = () => {
+    document.querySelectorAll('.tab-pane.active .card').forEach((card, i) => {
+      setTimeout(() => card.classList.add('animated', 'animate__fadeInUp'), i * 100);
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    triggerBars();
+    animateCards();
+  });
+
+  document.querySelectorAll('[data-bs-toggle="tab"]').forEach(tab => {
+    tab.addEventListener('shown.bs.tab', () => {
+      setTimeout(() => {
+        triggerBars();
+        animateCards();
+      }, 100);
+
+      if (!isMuted && tabClickSound) {
+        tabClickSound.currentTime = 0;
+        tabClickSound.play();
+      }
+    });
+  });
+
+  document.querySelectorAll(".hover-audio").forEach(link => {
+    link.addEventListener("mouseenter", () => {
+      if (!isMuted) {
+        hoverSound.currentTime = 0;
+        hoverSound.play();
+      }
+    });
+  });
+
+  document.querySelectorAll(".sound-button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!isMuted) {
+        clickSound.currentTime = 0;
+        clickSound.play();
+      }
+    });
+  });
+
+  muteBtn.addEventListener("click", () => {
+    isMuted = !isMuted;
+    muteBtn.innerHTML = isMuted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+  });
+
+  if (document.querySelector("#typed")) {
+    new Typed("#typed", {
+      strings: ["a Frontend Developer.", "a Graphic Designer."],
+      typeSpeed: 60,
+      backSpeed: 40,
+      backDelay: 2000,
+      loop: true
+    });
+  }
+
+  const testimonialCarousel = document.querySelector('#testimonialCarousel');
+  if (testimonialCarousel) {
+    const carouselInstance = new bootstrap.Carousel(testimonialCarousel);
+    window.testimonialCarouselPrev = () => carouselInstance.prev();
+    window.testimonialCarouselNext = () => carouselInstance.next();
+  }
+
+  window.showPasswordPrompt = function(icon, redirectUrl) {
+    const card = icon.closest('.portfolio-card');
+    const overlay = document.createElement('div');
+    overlay.className = 'password-overlay';
+    overlay.innerHTML = `
+      <input type="password" placeholder="Enter password" />
+      <button onclick="checkPassword(this, '${redirectUrl}')">Submit</button>
+    `;
+    card.appendChild(overlay);
+  };
+
+  window.checkPassword = function(btn, redirectUrl) {
+    const input = btn.previousElementSibling;
+    if (input.value === "1234") {
+      window.location.href = redirectUrl;
+    } else {
+      alert("Incorrect password!");
+    }
+  };
+  
+  document.addEventListener("DOMContentLoaded", function () {
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+      new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+
+  function toggleChatPopup() {
+    const chat = document.getElementById("chatPopup");
+    chat.style.display = (chat.style.display === "block") ? "none" : "block";
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+          toggle: false
+        });
+        bsCollapse.hide();
+      });
+    });
+  });
+
+  function toggleWhatsAppDisplay() {
+    const popup = document.getElementById('whatsappPopup');
+    const icon = document.getElementById('whatsappIcon');
+    if (window.innerWidth <= 767.98) {
+      popup.style.display = 'none';
+      icon.classList.remove('d-none');
+    } else {
+      popup.style.display = 'block';
+      icon.classList.add('d-none');
+    }
+  }
+
+  window.addEventListener('load', toggleWhatsAppDisplay);
+  window.addEventListener('resize', toggleWhatsAppDisplay);
+
+  // Play intro sound once on page load
+  window.addEventListener("load", () => {
+    const audio = document.getElementById("introAudio");
+    if (audio) {
+      // Try to play the audio (some browsers might block it without user interaction)
+      audio.play().catch(err => {
+        console.warn("Autoplay blocked. Audio will play on first interaction.");
+      });
+    }
+  });
+
+  const glow = document.querySelector(".cursor-glow");
+
+  document.addEventListener("mousemove", (e) => {
+    glow.style.top = `${e.clientY}px`;
+    glow.style.left = `${e.clientX}px`;
+  });
+
+  // Optional: make it grow slightly on hover over buttons or links
+  document.querySelectorAll("a, button").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      glow.style.width = "35px";
+      glow.style.height = "35px";
+    });
+    el.addEventListener("mouseleave", () => {
+      glow.style.width = "20px";
+      glow.style.height = "20px";
+    });
+  });
+</script>
+
+
+</body>
+
+</html>
